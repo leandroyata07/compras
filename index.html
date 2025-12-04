@@ -1,0 +1,3646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Compras - Sistema de Registro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-bg: #1f2937;
+            --light-bg: #f9fafb;
+            --border-color: #e5e7eb;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 1rem;
+        }
+
+        .login-box {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #059669;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            width: auto;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .alert-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* ===== MAIN APP ===== */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .btn-logout {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-logout:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .user-profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .user-profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-profile-info {
+            flex: 1;
+        }
+
+        .user-profile-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-profile-datetime {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .user-profile-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .tab-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Content Container */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Forms */
+        .form-section {
+            background: white;
+            padding: 1.5rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* Purchase List */
+        .purchases-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .purchase-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .purchase-card:active,
+        .purchase-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .purchase-card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .purchase-card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .purchase-card-shop {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .badge-delivered {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .badge-cancelled {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .purchase-card-body {
+            padding: 1rem;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-row.full {
+            grid-column: 1 / -1;
+        }
+
+        .card-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-value {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .purchase-card-footer {
+            padding: 0 1rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .purchase-card-footer .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .modal-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .btn-close:hover {
+            color: var(--text-dark);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .bottom-nav.hidden {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Card Management */
+        .card-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .card-item {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .card-item-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-item-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-item-type {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .card-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-item-actions .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card-item-actions .btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card-item.in-use {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .card-item.in-use::after {
+            content: '🔒 Em uso';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .form-section {
+                padding: 2rem;
+            }
+
+            .purchase-card {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .purchase-card-header {
+                grid-column: 1 / -1;
+            }
+
+            .purchase-card-body {
+                grid-column: 1 / -1;
+            }
+
+            .purchase-card-footer {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+            }
+
+            .purchases-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== DARK MODE ===== */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .login-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .login-box {
+            background: #2d2d2d;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode input[type="text"],
+        body.dark-mode input[type="password"],
+        body.dark-mode input[type="email"],
+        body.dark-mode input[type="date"],
+        body.dark-mode input[type="number"],
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background-color: #3d3d3d;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode input[type="text"]:focus,
+        body.dark-mode input[type="password"]:focus,
+        body.dark-mode input[type="email"]:focus,
+        body.dark-mode input[type="date"]:focus,
+        body.dark-mode input[type="number"]:focus,
+        body.dark-mode select:focus,
+        body.dark-mode textarea:focus {
+            background-color: #3d3d3d;
+            color: #e0e0e0;
+            border-color: #6366f1;
+        }
+
+        body.dark-mode .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .user-profile-section {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        body.dark-mode .user-profile-name {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .user-profile-datetime {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .content {
+            background-color: #1a1a1a;
+        }
+
+        body.dark-mode .section {
+            background-color: #1a1a1a;
+        }
+
+        body.dark-mode .form-section {
+            background-color: #2d2d2d;
+            border-color: #444;
+        }
+
+        body.dark-mode .card-item {
+            background-color: #2d2d2d;
+            border-color: #444;
+        }
+
+        body.dark-mode .card-item-name {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card-item-type {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .purchase-card {
+            background-color: #2d2d2d;
+            border-color: #444;
+        }
+
+        body.dark-mode .purchase-card-title {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .purchase-card-shop {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .card-field {
+            background-color: #3d3d3d;
+        }
+
+        body.dark-mode .card-label {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .card-value {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .modal-content {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: #444;
+        }
+
+        body.dark-mode .empty-state {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .empty-state-icon {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .alert {
+            background-color: #3d3d3d;
+            border-color: #555;
+        }
+
+        body.dark-mode .bottom-nav {
+            background-color: #2d2d2d;
+            border-top-color: #444;
+        }
+
+        body.dark-mode .nav-item {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .nav-item.active {
+            color: #6366f1;
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        body.dark-mode label {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .btn-light {
+            background-color: #3d3d3d;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .btn-light:hover {
+            background-color: #4d4d4d;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .theme-toggle-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <div class="login-container" id="loginContainer">
+        <div style="position: absolute; top: 1rem; right: 1rem;">
+            <button class="theme-toggle-btn" onclick="toggleDarkMode()" title="Alternar tema">🌙</button>
+        </div>
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🛍️ Minhas Compras</h1>
+                <p>Sistema de Registro de Compras</p>
+            </div>
+
+            <div class="alert alert-error" id="loginAlert"></div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUser">Usuário</label>
+                    <input type="text" id="loginUser" placeholder="seu_usuário" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="sua_senha" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-bottom: 1rem;">Não tem conta?</p>
+                <button type="button" class="btn btn-secondary" onclick="openRegisterModal()" style="width: 100%; margin-bottom: 1.5rem;">+ Criar Nova Conta</button>
+                
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">Credenciais de teste:</p>
+                <p style="color: var(--text-light); font-size: 0.85rem;">👤 Usuário: <strong>demo</strong></p>
+                <p style="color: var(--text-light); font-size: 0.85rem;">🔑 Senha: <strong>1234</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <h1>🛍️ Minhas Compras</h1>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="theme-toggle-btn" onclick="toggleDarkMode()" title="Alternar tema">🌙</button>
+                    <button class="btn btn-primary btn-small" onclick="openUserProfileModal()" title="Editar Perfil">👤</button>
+                    <button class="btn btn-logout" onclick="handleLogout()">Sair</button>
+                </div>
+            </div>
+
+            <!-- User Profile Section -->
+            <div class="user-profile-section" id="userProfileSection">
+                <img id="userProfileAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Cpath d='M50 30c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15zm0 30c12 0 25 6 25 12v8H25v-8c0-6 13-12 25-12z' fill='white'/%3E%3C/svg%3E" alt="Avatar" class="user-profile-avatar" onclick="openUserProfileModal()">
+                <div class="user-profile-info">
+                    <div class="user-profile-name" id="userProfileName">Usuário</div>
+                    <div class="user-profile-datetime">
+                        <span id="userProfileDate">--/--/----</span>
+                        <span id="userProfileTime">--:--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('purchases')">Minhas Compras</button>
+                <button class="tab-btn" onclick="switchTab('add')">+ Nova Compra</button>
+                <button class="tab-btn" onclick="switchTab('cards')">💳 Cartões</button>
+                <button class="tab-btn" onclick="switchTab('carriers')">🚚 Transportadoras</button>
+                <button class="tab-btn" onclick="switchTab('stores')">🏪 Lojas</button>
+                <button class="tab-btn" onclick="switchTab('reports')">📄 Relatórios</button>
+                <button class="tab-btn" onclick="switchTab('stats')">📊 Estatísticas</button>
+                <button class="tab-btn" onclick="switchTab('settings')">⚙️ Configurações</button>
+                <button class="tab-btn" onclick="switchTab('manual')">📖 Manual</button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- PURCHASES LIST SECTION -->
+            <div id="purchasesSection" class="section active">
+                <div class="alert alert-success" id="successAlert"></div>
+
+                <div id="purchasesContainer" class="purchases-container">
+                    <!-- Purchases will be inserted here -->
+                </div>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-state-icon">📭</div>
+                    <p>Nenhuma compra registrada ainda.</p>
+                    <button class="btn btn-primary" onclick="switchTab('add')">Registrar Primeira Compra</button>
+                </div>
+            </div>
+
+            <!-- ADD PURCHASE SECTION -->
+            <div id="addSection" class="section">
+                <div class="form-section">
+                    <h2>Registrar Nova Compra</h2>
+                    <form id="purchaseForm" onsubmit="handleAddPurchase(event)">
+                        <div class="form-grid">
+                            <!-- Produto/Serviço -->
+                            <div class="form-group full">
+                                <label for="productName">Produto/Serviço *</label>
+                                <input type="text" id="productName" placeholder="Ex: Notebook, Impressora, Serviço de reparo..." required>
+                            </div>
+
+                            <!-- Loja -->
+                            <div class="form-group">
+                                <label for="storeName">Loja *</label>
+                                <div style="display: flex; gap: 0.5rem; align-items: flex-end;">
+                                    <select id="storeName" style="flex: 1;" required onchange="updateStoreInfo()">
+                                        <option value="">Selecione uma loja...</option>
+                                    </select>
+                                    <button type="button" class="btn btn-secondary btn-small" onclick="openAddStoreModal()" style="width: auto; padding: 0.75rem 1rem;">+ Novo</button>
+                                </div>
+                                <div id="storeInfo" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); display: none;"></div>
+                            </div>
+
+                            <!-- Vendedor Marketplace -->
+                            <div class="form-group">
+                                <label for="sellerName">Vendedor (Marketplace)</label>
+                                <input type="text" id="sellerName" placeholder="Ex: Seller X">
+                            </div>
+
+                            <!-- Data da Compra -->
+                            <div class="form-group">
+                                <label for="purchaseDate">Data da Compra *</label>
+                                <input type="date" id="purchaseDate" required>
+                            </div>
+
+                            <!-- Data Prevista Entrega -->
+                            <div class="form-group">
+                                <label for="deliveryDate">Data Prevista de Entrega</label>
+                                <input type="date" id="deliveryDate">
+                            </div>
+
+                            <!-- Forma de Pagamento -->
+                            <div class="form-group">
+                                <label for="paymentMethod">Forma de Pagamento *</label>
+                                <select id="paymentMethod" required onchange="updateCardSelector()">
+                                    <option value="">Selecione...</option>
+                                    <option value="cartao-credito">Cartão de Crédito</option>
+                                    <option value="cartao-debito">Cartão de Débito</option>
+                                    <option value="pix">PIX</option>
+                                    <option value="boleto">Boleto</option>
+                                    <option value="dinheiro">Dinheiro</option>
+                                    <option value="transferencia">Transferência</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+
+                            <!-- Seleção de Cartão (aparece apenas para crédito/débito) -->
+                            <div class="form-group" id="cardSelectGroup" style="display: none;">
+                                <label for="selectedCard">Selecione o Cartão *</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <select id="selectedCard" style="flex: 1;">
+                                        <option value="">Selecione um cartão...</option>
+                                    </select>
+                                    <button type="button" class="btn btn-secondary btn-small" onclick="openAddCardModal()" style="width: auto; padding: 0.75rem 1rem;">+ Novo</button>
+                                </div>
+                            </div>
+
+                            <!-- Número do Pedido -->
+                            <div class="form-group">
+                                <label for="orderNumber">Número do Pedido *</label>
+                                <input type="text" id="orderNumber" placeholder="Ex: #12345678" required>
+                            </div>
+
+                            <!-- Número de Rastreio -->
+                            <div class="form-group">
+                                <label for="trackingNumber">Número de Rastreio</label>
+                                <input type="text" id="trackingNumber" placeholder="Ex: AA123456789BR">
+                            </div>
+
+                            <!-- Transportadora -->
+                            <div class="form-group">
+                                <label for="selectedCarrier">Transportadora</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <select id="selectedCarrier" style="flex: 1;">
+                                        <option value="">Selecione uma transportadora...</option>
+                                    </select>
+                                    <button type="button" class="btn btn-secondary btn-small" onclick="openAddCarrierModal()" style="width: auto; padding: 0.75rem 1rem;">+ Novo</button>
+                                </div>
+                            </div>
+
+                            <!-- Valor -->
+                            <div class="form-group">
+                                <label for="price">Valor (R$) *</label>
+                                <input type="number" id="price" placeholder="0,00" step="0.01" min="0" required>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="form-group">
+                                <label for="status">Status *</label>
+                                <select id="status" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="entregue">Entregue</option>
+                                    <option value="cancelada">Cancelada</option>
+                                </select>
+                            </div>
+
+                            <!-- Observações -->
+                            <div class="form-group full">
+                                <label for="observations">Observações</label>
+                                <textarea id="observations" placeholder="Notas adicionais sobre a compra..." rows="3"></textarea>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="form-group full btn-group">
+                                <button type="submit" class="btn btn-secondary">✓ Registrar Compra</button>
+                                <button type="reset" class="btn btn-primary">✕ Limpar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CARDS MANAGEMENT SECTION -->
+            <div id="cardsSection" class="section">
+                <div class="form-section">
+                    <h2>Meus Cartões</h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <button class="btn btn-secondary" onclick="openAddCardModal()">+ Novo Cartão</button>
+                    </div>
+                    
+                    <div id="cardsContainer" class="card-list">
+                        <!-- Cards will be inserted here -->
+                    </div>
+
+                    <div id="emptyCardsState" class="empty-state" style="display: none;">
+                        <div class="empty-state-icon">💳</div>
+                        <p>Nenhum cartão registrado ainda.</p>
+                        <button class="btn btn-primary" onclick="openAddCardModal()">Registrar Primeiro Cartão</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARRIERS MANAGEMENT SECTION -->
+            <div id="carriersSection" class="section">
+                <div class="form-section">
+                    <h2>Minhas Transportadoras</h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <button class="btn btn-secondary" onclick="openAddCarrierModal()">+ Nova Transportadora</button>
+                    </div>
+                    
+                    <div id="carriersContainer" class="card-list">
+                        <!-- Carriers will be inserted here -->
+                    </div>
+
+                    <div id="emptyCarriersState" class="empty-state" style="display: none;">
+                        <div class="empty-state-icon">🚚</div>
+                        <p>Nenhuma transportadora registrada ainda.</p>
+                        <button class="btn btn-primary" onclick="openAddCarrierModal()">Registrar Primeira Transportadora</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STORES SECTION -->
+            <div id="storesSection" class="section">
+                <div class="form-section">
+                    <h2>Minhas Lojas</h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <button class="btn btn-secondary" onclick="openAddStoreModal()">+ Nova Loja</button>
+                    </div>
+                    
+                    <div id="storesContainer" class="card-list">
+                        <!-- Stores will be inserted here -->
+                    </div>
+
+                    <div id="emptyStoresState" class="empty-state" style="display: none;">
+                        <div class="empty-state-icon">🏪</div>
+                        <p>Nenhuma loja registrada ainda.</p>
+                        <button class="btn btn-primary" onclick="openAddStoreModal()">Registrar Primeira Loja</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS SECTION -->
+            <div id="reportsSection" class="section">
+                <div class="form-section">
+                    <h2>📄 Gerar Relatórios em PDF</h2>
+                    
+                    <div style="display: grid; gap: 1rem; margin-bottom: 2rem;">
+                        <!-- Filtros -->
+                        <div style="border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; background: var(--light-bg);">
+                            <h3 style="margin-bottom: 1rem; color: var(--text-dark);">🔍 Filtros</h3>
+                            
+                            <div class="form-grid">
+                                <!-- Período -->
+                                <div class="form-group">
+                                    <label for="reportDateFrom">Data Inicial</label>
+                                    <input type="date" id="reportDateFrom">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="reportDateTo">Data Final</label>
+                                    <input type="date" id="reportDateTo">
+                                </div>
+
+                                <!-- Status -->
+                                <div class="form-group">
+                                    <label for="reportStatus">Status</label>
+                                    <select id="reportStatus">
+                                        <option value="">Todos</option>
+                                        <option value="pendente">Pendente</option>
+                                        <option value="entregue">Entregue</option>
+                                        <option value="cancelada">Cancelada</option>
+                                    </select>
+                                </div>
+
+                                <!-- Loja -->
+                                <div class="form-group">
+                                    <label for="reportStore">Loja</label>
+                                    <input type="text" id="reportStore" placeholder="Filtrar por loja...">
+                                </div>
+
+                                <!-- Forma de Pagamento -->
+                                <div class="form-group">
+                                    <label for="reportPayment">Forma de Pagamento</label>
+                                    <select id="reportPayment">
+                                        <option value="">Todos</option>
+                                        <option value="cartao-credito">Cartão de Crédito</option>
+                                        <option value="cartao-debito">Cartão de Débito</option>
+                                        <option value="pix">PIX</option>
+                                        <option value="boleto">Boleto</option>
+                                        <option value="dinheiro">Dinheiro</option>
+                                        <option value="transferencia">Transferência</option>
+                                        <option value="outro">Outro</option>
+                                    </select>
+                                </div>
+
+                                <!-- Valor Mínimo/Máximo -->
+                                <div class="form-group">
+                                    <label for="reportMinValue">Valor Mínimo (R$)</label>
+                                    <input type="number" id="reportMinValue" placeholder="0,00" step="0.01" min="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="reportMaxValue">Valor Máximo (R$)</label>
+                                    <input type="number" id="reportMaxValue" placeholder="0,00" step="0.01" min="0">
+                                </div>
+
+                                <!-- Transportadora -->
+                                <div class="form-group">
+                                    <label for="reportCarrier">Transportadora</label>
+                                    <select id="reportCarrier">
+                                        <option value="">Todas</option>
+                                    </select>
+                                </div>
+
+                                <!-- Cartão -->
+                                <div class="form-group">
+                                    <label for="reportCard">Cartão</label>
+                                    <select id="reportCard">
+                                        <option value="">Todos</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipos de Relatório -->
+                        <div style="border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; background: var(--light-bg);">
+                            <h3 style="margin-bottom: 1rem; color: var(--text-dark);">📋 Tipos de Relatório</h3>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <button class="btn btn-primary" onclick="generatePDF('completo')">
+                                    📄 Relatório Completo
+                                </button>
+                                <button class="btn btn-secondary" onclick="generatePDF('resumo')">
+                                    📋 Resumo Executivo
+                                </button>
+                                <button class="btn btn-primary" onclick="generatePDF('detalhado')">
+                                    🔍 Relatório Detalhado
+                                </button>
+                                <button class="btn btn-secondary" onclick="generatePDF('financeiro')">
+                                    💰 Análise Financeira
+                                </button>
+                                <button class="btn btn-primary" onclick="generatePDF('entrega')">
+                                    🚚 Status de Entrega
+                                </button>
+                                <button class="btn btn-secondary" onclick="generatePDF('lojas')">
+                                    🏪 Por Loja
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reportPreview" style="display: none; margin-top: 2rem;">
+                        <!-- Report preview will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATISTICS SECTION -->
+            <div id="statsSection" class="section">
+                <div class="form-section">
+                    <h2>Estatísticas</h2>
+                    <div class="form-grid">
+                        <div class="card-field">
+                            <div class="card-label">Total de Compras</div>
+                            <div class="card-value" id="totalPurchases">0</div>
+                        </div>
+                        <div class="card-field">
+                            <div class="card-label">Valor Total (R$)</div>
+                            <div class="card-value" id="totalValue">R$ 0,00</div>
+                        </div>
+                        <div class="card-field">
+                            <div class="card-label">Valor Médio (R$)</div>
+                            <div class="card-value" id="averageValue">R$ 0,00</div>
+                        </div>
+                        <div class="card-field">
+                            <div class="card-label">Entregues</div>
+                            <div class="card-value" id="deliveredCount">0</div>
+                        </div>
+                        <div class="card-field">
+                            <div class="card-label">Pendentes</div>
+                            <div class="card-value" id="pendingCount">0</div>
+                        </div>
+                        <div class="card-field">
+                            <div class="card-label">Canceladas</div>
+                            <div class="card-value" id="cancelledCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Principais Lojas</h2>
+                    <div id="topStores" style="display: grid; gap: 1rem;">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div id="settingsSection" class="section">
+                <div class="form-section">
+                    <h2>⚙️ Configurações da Conta</h2>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="padding: 1.5rem; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <h3 style="margin-bottom: 0.5rem; color: #856404;">⚠️ Zona de Perigo</h3>
+                            <p style="color: #856404; font-size: 0.9rem; margin-bottom: 1rem;">Esta ação é irreversível. Todos os seus dados cadastrados serão deletados permanentemente.</p>
+                            <button class="btn btn-danger" onclick="openDeleteDataModal()" style="width: 100%;">🗑️ Apagar Todos os Dados</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANUAL SECTION -->
+            <div id="manualSection" class="section">
+                <div class="form-section">
+                    <h2>📖 Manual de Uso</h2>
+                    <div style="display: grid; gap: 2rem;">
+                        
+                        <!-- Getting Started -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🚀 Começando</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>1. Criar Conta:</strong> Clique em "+ Criar Nova Conta" na tela de login. Preencha seus dados (nome obrigatório, username e senha).</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>2. Fazer Login:</strong> Use seu username e senha para acessar o sistema.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>3. Editar Perfil:</strong> Clique no botão 👤 no header para adicionar foto, email, telefone e outras informações.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Registering Purchases -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🛍️ Registrar Compras</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>1. Nova Compra:</strong> Clique na aba "+ Nova Compra" no menu.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>2. Preencha os Dados:</strong> 
+                                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                        <li>Produto/Serviço (obrigatório)</li>
+                                        <li>Loja (obrigatório) - Selecione ou crie uma nova</li>
+                                        <li>Vendedor (opcional) - Para marketplaces</li>
+                                        <li>Data da Compra (obrigatório)</li>
+                                        <li>Data de Entrega (opcional)</li>
+                                        <li>Forma de Pagamento (obrigatório)</li>
+                                        <li>Cartão (se for crédito/débito)</li>
+                                        <li>Número do Pedido e Rastreio</li>
+                                        <li>Transportadora (opcional)</li>
+                                        <li>Preço (obrigatório)</li>
+                                        <li>Status da Entrega</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 0.8rem;"><strong>3. Salvar:</strong> Clique em "✓ Registrar Compra".</li>
+                            </ul>
+                        </div>
+
+                        <!-- Managing Stores -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #e74c3c;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🏪 Gerenciar Lojas</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Criar Loja:</strong> Vá até "🏪 Lojas" e clique em "+ Nova Loja".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Informações:</strong> Nome (obrigatório), Website, Telefone, Email e Notas.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Editar/Deletar:</strong> Lojas sem compras podem ser editadas ou deletadas. Lojas em uso aparecem marcadas.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Dica Rápida:</strong> Clique em "+ Novo" ao registrar uma compra para criar loja na hora!</li>
+                            </ul>
+                        </div>
+
+                        <!-- Managing Cards -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #9b59b6;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">💳 Gerenciar Cartões</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Adicionar Cartão:</strong> Na aba "💳 Cartões", clique em "+ Novo Cartão".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Tipos:</strong> Cartão de Crédito ou Cartão de Débito.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Informações:</strong> Nome do cartão, Tipo e Bandeira (Visa, Mastercard, etc).</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Proteção:</strong> Cartões em uso não podem ser deletados. Cancele as compras primeiro.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Managing Carriers -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #3498db;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🚚 Gerenciar Transportadoras</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Adicionar Transportadora:</strong> Na aba "🚚 Transportadoras", clique em "+ Nova Transportadora".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Informações:</strong> Nome (obrigatório), Código/Sigla, Telefone e Website.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Rastreamento:</strong> Use o site da transportadora para rastrear seus pedidos.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Viewing Purchases -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #1abc9c;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">📋 Visualizar Compras</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Lista de Compras:</strong> Na aba "Minhas Compras" veja todas as compras registradas.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Editar:</strong> Clique em "Editar" para modificar os dados da compra.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Deletar:</strong> Clique em "Deletar" para remover a compra.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Status:</strong> Acompanhe o status: Pendente, Entregue ou Cancelada.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Reports -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #e67e22;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">📄 Gerar Relatórios</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Acessar Relatórios:</strong> Clique na aba "📄 Relatórios".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Filtros Disponíveis:</strong>
+                                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                        <li>Data inicial e final</li>
+                                        <li>Status de entrega</li>
+                                        <li>Loja específica</li>
+                                        <li>Forma de pagamento</li>
+                                        <li>Faixa de preço</li>
+                                        <li>Transportadora</li>
+                                        <li>Cartão utilizado</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Tipos de Relatório:</strong>
+                                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                        <li>📄 Relatório Completo - Todos os dados</li>
+                                        <li>📋 Resumo Executivo - Visão geral</li>
+                                        <li>🔍 Relatório Detalhado - Dados completos por compra</li>
+                                        <li>💰 Análise Financeira - Gastos e estatísticas</li>
+                                        <li>🚚 Status de Entrega - Rastreamento</li>
+                                        <li>🏪 Por Loja - Compras agrupadas por loja</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Download:</strong> Relatórios são gerados em PDF e baixados automaticamente.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #2ecc71;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">📊 Estatísticas</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Visualizar Estatísticas:</strong> Clique na aba "📊 Estatísticas".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Informações Exibidas:</strong>
+                                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                        <li>Total de compras registradas</li>
+                                        <li>Valor total gasto</li>
+                                        <li>Valor médio por compra</li>
+                                        <li>Compras entregues</li>
+                                        <li>Compras pendentes</li>
+                                        <li>Compras canceladas</li>
+                                        <li>Top 5 lojas com mais compras</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Dark Mode -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #34495e;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">🌙 Modo Escuro</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Ativar/Desativar:</strong> Clique no botão 🌙 no header (na tela de login ou dentro do app).</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Detecção Automática:</strong> O sistema detecta se seu SO está em modo escuro.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Salvamento:</strong> Sua preferência de tema é salva automaticamente.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Indicador:</strong> O botão muda entre 🌙 (modo claro) e ☀️ (modo escuro).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Settings -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #c0392b;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">⚙️ Configurações</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Editar Perfil:</strong> Clique no botão 👤 para modificar seus dados pessoais.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Apagar Dados:</strong> Na aba "⚙️ Configurações", clique em "🗑️ Apagar Todos os Dados".</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Proteção:</strong> Requer senha de administrador ("killer") e confirmação.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Isolamento:</strong> Seus dados não afetam outros usuários.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Logout:</strong> Clique em "Sair" para desconectar (você perderá a sessão se fechar o navegador).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Keyboard Shortcuts -->
+                        <div style="padding: 1.5rem; background: var(--light-bg); border-radius: 8px; border-left: 4px solid #8e44ad;">
+                            <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">⌨️ Dicas Úteis</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 0.8rem;"><strong>Data e Hora:</strong> Exibidas em tempo real no header com atualização a cada segundo.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Dados Persistentes:</strong> Seus dados são salvos automaticamente no navegador (localStorage).</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Sessão Temporária:</strong> Sua sessão de login é perdida ao fechar o navegador/aba (segurança).</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Validações:</strong> O sistema valida todos os campos obrigatórios.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Proteção de Dados:</strong> Recursos em uso (cartões, lojas, transportadoras) não podem ser deletados.</li>
+                                <li style="margin-bottom: 0.8rem;"><strong>Suporte Multi-usuário:</strong> Cada usuário tem seus dados isolados e protegidos.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav hidden" id="bottomNav">
+        <div class="nav-item active" onclick="switchTab('purchases')">
+            <div class="nav-icon">📋</div>
+            <div>Compras</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('add')">
+            <div class="nav-icon">➕</div>
+            <div>Nova</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('cards')">
+            <div class="nav-icon">💳</div>
+            <div>Cartões</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('carriers')">
+            <div class="nav-icon">�</div>
+            <div>Transportadoras</div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Card -->
+    <div class="modal" id="cardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="cardModalTitle">Novo Cartão</span>
+                <button class="btn-close" onclick="closeAddCardModal()">✕</button>
+            </div>
+
+            <form id="cardForm" onsubmit="handleSaveCard(event)">
+                <div class="form-group">
+                    <label for="cardName">Nome do Cartão *</label>
+                    <input type="text" id="cardName" placeholder="Ex: Cartão Itaú, Nubank, Crédito Personal..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardType">Tipo *</label>
+                    <select id="cardType" required>
+                        <option value="">Selecione...</option>
+                        <option value="credito">Cartão de Crédito</option>
+                        <option value="debito">Cartão de Débito</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardBrand">Bandeira</label>
+                    <input type="text" id="cardBrand" placeholder="Ex: Visa, Mastercard, Elo...">
+                </div>
+
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-secondary">✓ Salvar Cartão</button>
+                    <button type="button" class="btn btn-primary" onclick="closeAddCardModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Carrier -->
+    <div class="modal" id="carrierModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="carrierModalTitle">Nova Transportadora</span>
+                <button class="btn-close" onclick="closeAddCarrierModal()">✕</button>
+            </div>
+
+            <form id="carrierForm" onsubmit="handleSaveCarrier(event)">
+                <div class="form-group">
+                    <label for="carrierName">Nome da Transportadora *</label>
+                    <input type="text" id="carrierName" placeholder="Ex: Correios, Sedex, Loggi, JadLog..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carrierCode">Código/Sigla</label>
+                    <input type="text" id="carrierCode" placeholder="Ex: CORREIOS, LOGGI, JADLOG...">
+                </div>
+
+                <div class="form-group">
+                    <label for="carrierPhone">Telefone</label>
+                    <input type="text" id="carrierPhone" placeholder="Ex: (11) 3104-0555">
+                </div>
+
+                <div class="form-group">
+                    <label for="carrierWebsite">Site</label>
+                    <input type="url" id="carrierWebsite" placeholder="Ex: https://www.correios.com.br">
+                </div>
+
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-secondary">✓ Salvar Transportadora</button>
+                    <button type="button" class="btn btn-primary" onclick="closeAddCarrierModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Store -->
+    <div class="modal" id="storeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="storeModalTitle">Nova Loja</span>
+                <button class="btn-close" onclick="closeAddStoreModal()">✕</button>
+            </div>
+
+            <form id="storeForm" onsubmit="handleSaveStore(event)">
+                <div class="form-group">
+                    <label for="storeModalName">Nome da Loja *</label>
+                    <input type="text" id="storeModalName" placeholder="Ex: Amazon, Mercado Livre, Shopee..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="storeModalWebsite">Website</label>
+                    <input type="url" id="storeModalWebsite" placeholder="Ex: https://www.amazon.com.br">
+                </div>
+
+                <div class="form-group">
+                    <label for="storeModalPhone">Telefone</label>
+                    <input type="text" id="storeModalPhone" placeholder="Ex: (11) 4004-1111">
+                </div>
+
+                <div class="form-group">
+                    <label for="storeModalEmail">Email</label>
+                    <input type="email" id="storeModalEmail" placeholder="Ex: contato@loja.com.br">
+                </div>
+
+                <div class="form-group">
+                    <label for="storeModalNotes">Notas</label>
+                    <textarea id="storeModalNotes" placeholder="Observações sobre a loja..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-secondary">✓ Salvar Loja</button>
+                    <button type="button" class="btn btn-primary" onclick="closeAddStoreModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: User Profile -->
+    <div class="modal" id="userProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="userProfileModalTitle">Meu Perfil</span>
+                <button class="btn-close" onclick="closeUserProfileModal()">✕</button>
+            </div>
+
+            <form id="userProfileForm" onsubmit="handleSaveUserProfile(event)">
+                <!-- Avatar -->
+                <div class="form-group" style="text-align: center; margin-bottom: 1.5rem;">
+                    <img id="userProfileModalAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Cpath d='M50 30c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15zm0 30c12 0 25 6 25 12v8H25v-8c0-6 13-12 25-12z' fill='white'/%3E%3C/svg%3E" alt="Avatar" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--primary-color); cursor: pointer;" onclick="document.getElementById('userProfilePhoto').click()">
+                    <input type="file" id="userProfilePhoto" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                    <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">Clique na foto para alterar</p>
+                </div>
+
+                <!-- Nome -->
+                <div class="form-group">
+                    <label for="userProfileUserName">Nome do Usuário *</label>
+                    <input type="text" id="userProfileUserName" placeholder="Ex: João Silva" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="userProfileEmail">Email</label>
+                    <input type="email" id="userProfileEmail" placeholder="Ex: joao@email.com">
+                </div>
+
+                <!-- Telefone -->
+                <div class="form-group">
+                    <label for="userProfilePhone">Telefone</label>
+                    <input type="text" id="userProfilePhone" placeholder="Ex: (11) 99999-9999">
+                </div>
+
+                <!-- Bio -->
+                <div class="form-group">
+                    <label for="userProfileBio">Bio</label>
+                    <textarea id="userProfileBio" placeholder="Uma breve descrição sobre você..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+
+                <!-- Data de Nascimento -->
+                <div class="form-group">
+                    <label for="userProfileBirthDate">Data de Nascimento</label>
+                    <input type="date" id="userProfileBirthDate">
+                </div>
+
+                <!-- Endereço -->
+                <div class="form-group">
+                    <label for="userProfileAddress">Endereço</label>
+                    <input type="text" id="userProfileAddress" placeholder="Rua, número, complemento...">
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-secondary">✓ Salvar Perfil</button>
+                    <button type="button" class="btn btn-primary" onclick="closeUserProfileModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: User Registration -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="registerModalTitle">Criar Nova Conta</span>
+                <button class="btn-close" onclick="closeRegisterModal()">✕</button>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegisterUser(event)">
+                <!-- Avatar -->
+                <div class="form-group" style="text-align: center; margin-bottom: 1.5rem;">
+                    <img id="registerModalAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Cpath d='M50 30c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15zm0 30c12 0 25 6 25 12v8H25v-8c0-6 13-12 25-12z' fill='white'/%3E%3C/svg%3E" alt="Avatar" style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--primary-color); cursor: pointer;" onclick="document.getElementById('registerPhoto').click()">
+                    <input type="file" id="registerPhoto" accept="image/*" style="display: none;" onchange="handleRegisterAvatarUpload(event)">
+                    <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">Clique na foto para alterar</p>
+                </div>
+
+                <!-- Nome Completo -->
+                <div class="form-group">
+                    <label for="registerFullName">Nome Completo *</label>
+                    <input type="text" id="registerFullName" placeholder="Ex: João Silva" required>
+                </div>
+
+                <!-- Usuário -->
+                <div class="form-group">
+                    <label for="registerUsername">Nome de Usuário *</label>
+                    <input type="text" id="registerUsername" placeholder="Ex: joao_silva" required>
+                    <small style="color: var(--text-light); font-size: 0.8rem;">Será usado para fazer login</small>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Ex: joao@email.com">
+                </div>
+
+                <!-- Senha -->
+                <div class="form-group">
+                    <label for="registerPassword">Senha *</label>
+                    <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+
+                <!-- Confirmar Senha -->
+                <div class="form-group">
+                    <label for="registerPasswordConfirm">Confirmar Senha *</label>
+                    <input type="password" id="registerPasswordConfirm" placeholder="Confirme sua senha" required minlength="6">
+                </div>
+
+                <!-- Telefone -->
+                <div class="form-group">
+                    <label for="registerPhone">Telefone</label>
+                    <input type="text" id="registerPhone" placeholder="Ex: (11) 99999-9999">
+                </div>
+
+                <!-- Data de Nascimento -->
+                <div class="form-group">
+                    <label for="registerBirthDate">Data de Nascimento</label>
+                    <input type="date" id="registerBirthDate">
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-secondary">✓ Criar Conta</button>
+                    <button type="button" class="btn btn-primary" onclick="closeRegisterModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Delete All Data -->
+    <div class="modal" id="deleteDataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="deleteDataModalTitle">Apagar Todos os Dados</span>
+                <button class="btn-close" onclick="closeDeleteDataModal()">✕</button>
+            </div>
+
+            <form id="deleteDataForm" onsubmit="handleDeleteAllData(event)">
+                <div style="padding: 1.5rem; background: #f8d7da; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #dc3545;">
+                    <p style="color: #721c24; margin: 0;"><strong>⚠️ ATENÇÃO!</strong></p>
+                    <p style="color: #721c24; margin-top: 0.5rem; margin-bottom: 0;">Esta ação é <strong>irreversível</strong>. Todos os seus dados cadastrados (compras, cartões, lojas, transportadoras) serão deletados permanentemente.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Senha de Administrador *</label>
+                    <input type="password" id="adminPassword" placeholder="Digite a senha de administrador" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="confirmDelete" required>
+                        <span>Tenho certeza que desejo deletar <strong>TODOS</strong> os meus dados permanentemente</span>
+                    </label>
+                </div>
+
+                <div class="form-group full btn-group">
+                    <button type="submit" class="btn btn-danger">🗑️ Deletar Todos os Dados</button>
+                    <button type="button" class="btn btn-primary" onclick="closeDeleteDataModal()">✕ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        // ===== DATA MANAGEMENT =====
+        const STORAGE_KEY = 'minhasCompras_data';
+        const USERS_KEY = 'minhasCompras_users';
+        const CURRENT_USER_KEY = 'minhasCompras_currentUser';
+
+        // Initialize sample users if they don't exist
+        function initializeUsers() {
+            if (!localStorage.getItem(USERS_KEY)) {
+                const users = {
+                    'demo': '1234',
+                    'usuario': 'senha123'
+                };
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            }
+        }
+
+        // Get current user (using sessionStorage - lost when closing tab/browser)
+        function getCurrentUser() {
+            return sessionStorage.getItem(CURRENT_USER_KEY);
+        }
+
+        // Get user data
+        function getUserData(username) {
+            const allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            return allData[username] || [];
+        }
+
+        // Save user data
+        function saveUserData(username, data) {
+            const allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            allData[username] = data;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+        }
+
+        // ===== USER PROFILE MANAGEMENT =====
+        const USER_PROFILES_KEY = 'minhasCompras_profiles';
+
+        // Get user profile
+        function getUserProfile(username) {
+            const allProfiles = JSON.parse(localStorage.getItem(USER_PROFILES_KEY) || '{}');
+            return allProfiles[username] || {
+                fullName: username,
+                email: '',
+                phone: '',
+                bio: '',
+                birthDate: '',
+                address: '',
+                avatar: null,
+                createdAt: new Date().toISOString()
+            };
+        }
+
+        // Save user profile
+        function saveUserProfile(username, profile) {
+            const allProfiles = JSON.parse(localStorage.getItem(USER_PROFILES_KEY) || '{}');
+            allProfiles[username] = {
+                ...profile,
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(USER_PROFILES_KEY, JSON.stringify(allProfiles));
+        }
+
+        // ===== CARD MANAGEMENT =====
+        const CARDS_KEY = 'minhasCompras_cards';
+
+        // Get user cards
+        function getUserCards(username) {
+            const allCards = JSON.parse(localStorage.getItem(CARDS_KEY) || '{}');
+            return allCards[username] || [];
+        }
+
+        // Save user cards
+        function saveUserCards(username, cards) {
+            const allCards = JSON.parse(localStorage.getItem(CARDS_KEY) || '{}');
+            allCards[username] = cards;
+            localStorage.setItem(CARDS_KEY, JSON.stringify(allCards));
+        }
+
+        // Add card
+        function addCard(name, type, brand) {
+            const username = getCurrentUser();
+            const cards = getUserCards(username);
+            const card = {
+                id: Date.now(),
+                name: name,
+                type: type,
+                brand: brand,
+                createdAt: new Date().toISOString()
+            };
+            cards.push(card);
+            saveUserCards(username, cards);
+            return card;
+        }
+
+        // Delete card
+        function deleteCard(cardId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            
+            // Check if card is being used
+            const isInUse = purchases.some(p => p.selectedCard === cardId);
+            if (isInUse) {
+                showAlert('successAlert', '❌ Este cartão não pode ser deletado pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let cards = getUserCards(username);
+            cards = cards.filter(c => c.id !== cardId);
+            saveUserCards(username, cards);
+            return true;
+        }
+
+        // Edit card (only if not in use)
+        function editCard(cardId, name, type, brand) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            
+            // Check if card is being used
+            const isInUse = purchases.some(p => p.selectedCard === cardId);
+            if (isInUse) {
+                showAlert('successAlert', '❌ Este cartão não pode ser editado pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let cards = getUserCards(username);
+            const index = cards.findIndex(c => c.id === cardId);
+            if (index !== -1) {
+                cards[index] = {
+                    ...cards[index],
+                    name: name,
+                    type: type,
+                    brand: brand
+                };
+                saveUserCards(username, cards);
+                return true;
+            }
+            return false;
+        }
+
+        // Check if card is in use
+        function isCardInUse(cardId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            return purchases.some(p => p.selectedCard === cardId);
+        }
+
+        // Load and display cards
+        function loadCards() {
+            const username = getCurrentUser();
+            const cards = getUserCards(username);
+            const container = document.getElementById('cardsContainer');
+            const emptyState = document.getElementById('emptyCardsState');
+
+            if (cards.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = cards.map(card => {
+                const inUse = isCardInUse(card.id);
+                const typeLabel = card.type === 'credito' ? '💳 Crédito' : '💳 Débito';
+                return `
+                    <div class="card-item ${inUse ? 'in-use' : ''}">
+                        <div class="card-item-content">
+                            <div class="card-item-name">${card.name}</div>
+                            <div class="card-item-type">${typeLabel}${card.brand ? ' • ' + card.brand : ''}</div>
+                            <div class="card-item-actions" ${inUse ? 'style="display: none;"' : ''}>
+                                <button class="btn" onclick="openEditCardModal(${card.id})">Editar</button>
+                                <button class="btn" onclick="handleDeleteCard(${card.id})">Deletar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal functions
+        function openAddCardModal() {
+            document.getElementById('cardForm').reset();
+            document.getElementById('cardForm').dataset.editId = '';
+            document.getElementById('cardModalTitle').textContent = 'Novo Cartão';
+            document.getElementById('cardModal').classList.add('show');
+        }
+
+        function openEditCardModal(cardId) {
+            const username = getCurrentUser();
+            const cards = getUserCards(username);
+            const card = cards.find(c => c.id === cardId);
+
+            if (card) {
+                document.getElementById('cardName').value = card.name;
+                document.getElementById('cardType').value = card.type;
+                document.getElementById('cardBrand').value = card.brand || '';
+                document.getElementById('cardForm').dataset.editId = cardId;
+                document.getElementById('cardModalTitle').textContent = 'Editar Cartão';
+                document.getElementById('cardModal').classList.add('show');
+            }
+        }
+
+        function closeAddCardModal() {
+            document.getElementById('cardModal').classList.remove('show');
+            document.getElementById('cardForm').reset();
+        }
+
+        function handleSaveCard(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('cardName').value;
+            const type = document.getElementById('cardType').value;
+            const brand = document.getElementById('cardBrand').value;
+            const editId = document.getElementById('cardForm').dataset.editId;
+
+            if (editId) {
+                if (editCard(parseInt(editId), name, type, brand)) {
+                    showAlert('successAlert', '✓ Cartão atualizado com sucesso!', 'success');
+                    loadCards();
+                    updateCardSelector();
+                    closeAddCardModal();
+                }
+            } else {
+                addCard(name, type, brand);
+                showAlert('successAlert', '✓ Cartão registrado com sucesso!', 'success');
+                loadCards();
+                updateCardSelector();
+                closeAddCardModal();
+            }
+        }
+
+        function handleDeleteCard(cardId) {
+            if (confirm('Tem certeza que deseja deletar este cartão?')) {
+                if (deleteCard(cardId)) {
+                    showAlert('successAlert', '✓ Cartão deletado com sucesso!', 'success');
+                    loadCards();
+                    updateCardSelector();
+                }
+            }
+        }
+
+        // Update card selector in purchase form
+        function updateCardSelector() {
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const cardSelectGroup = document.getElementById('cardSelectGroup');
+            const selectedCardSelect = document.getElementById('selectedCard');
+
+            if (paymentMethod === 'cartao-credito' || paymentMethod === 'cartao-debito') {
+                cardSelectGroup.style.display = 'block';
+
+                const username = getCurrentUser();
+                const cards = getUserCards(username);
+                const filteredCards = cards.filter(c => {
+                    if (paymentMethod === 'cartao-credito') return c.type === 'credito';
+                    if (paymentMethod === 'cartao-debito') return c.type === 'debito';
+                    return false;
+                });
+
+                selectedCardSelect.innerHTML = '<option value="">Selecione um cartão...</option>' +
+                    filteredCards.map(c => `<option value="${c.id}">${c.name}${c.brand ? ' (' + c.brand + ')' : ''}</option>`).join('');
+            } else {
+                cardSelectGroup.style.display = 'none';
+                selectedCardSelect.value = '';
+            }
+        }
+
+        // ===== CARRIER MANAGEMENT =====
+        const CARRIERS_KEY = 'minhasCompras_carriers';
+
+        // Get user carriers
+        function getUserCarriers(username) {
+            const allCarriers = JSON.parse(localStorage.getItem(CARRIERS_KEY) || '{}');
+            return allCarriers[username] || [];
+        }
+
+        // Save user carriers
+        function saveUserCarriers(username, carriers) {
+            const allCarriers = JSON.parse(localStorage.getItem(CARRIERS_KEY) || '{}');
+            allCarriers[username] = carriers;
+            localStorage.setItem(CARRIERS_KEY, JSON.stringify(allCarriers));
+        }
+
+        // Add carrier
+        function addCarrier(name, code, phone, website) {
+            const username = getCurrentUser();
+            const carriers = getUserCarriers(username);
+            const carrier = {
+                id: Date.now(),
+                name: name,
+                code: code,
+                phone: phone,
+                website: website,
+                createdAt: new Date().toISOString()
+            };
+            carriers.push(carrier);
+            saveUserCarriers(username, carriers);
+            return carrier;
+        }
+
+        // Delete carrier
+        function deleteCarrier(carrierId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            
+            // Check if carrier is being used
+            const isInUse = purchases.some(p => p.selectedCarrier === carrierId);
+            if (isInUse) {
+                showAlert('successAlert', '❌ Esta transportadora não pode ser deletada pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let carriers = getUserCarriers(username);
+            carriers = carriers.filter(c => c.id !== carrierId);
+            saveUserCarriers(username, carriers);
+            return true;
+        }
+
+        // Edit carrier (only if not in use)
+        function editCarrier(carrierId, name, code, phone, website) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            
+            // Check if carrier is being used
+            const isInUse = purchases.some(p => p.selectedCarrier === carrierId);
+            if (isInUse) {
+                showAlert('successAlert', '❌ Esta transportadora não pode ser editada pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let carriers = getUserCarriers(username);
+            const index = carriers.findIndex(c => c.id === carrierId);
+            if (index !== -1) {
+                carriers[index] = {
+                    ...carriers[index],
+                    name: name,
+                    code: code,
+                    phone: phone,
+                    website: website
+                };
+                saveUserCarriers(username, carriers);
+                return true;
+            }
+            return false;
+        }
+
+        // Check if carrier is in use
+        function isCarrierInUse(carrierId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            return purchases.some(p => p.selectedCarrier === carrierId);
+        }
+
+        // Load and display carriers
+        function loadCarriers() {
+            const username = getCurrentUser();
+            const carriers = getUserCarriers(username);
+            const container = document.getElementById('carriersContainer');
+            const emptyState = document.getElementById('emptyCarriersState');
+
+            if (carriers.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = carriers.map(carrier => {
+                const inUse = isCarrierInUse(carrier.id);
+                return `
+                    <div class="card-item ${inUse ? 'in-use' : ''}">
+                        <div class="card-item-content">
+                            <div class="card-item-name">🚚 ${carrier.name}</div>
+                            <div class="card-item-type">${carrier.code ? carrier.code : ''}${carrier.phone ? ' • ' + carrier.phone : ''}</div>
+                            ${carrier.website ? `<div class="card-item-type" style="font-size: 0.8rem; opacity: 0.8;">${carrier.website}</div>` : ''}
+                            <div class="card-item-actions" ${inUse ? 'style="display: none;"' : ''}>
+                                <button class="btn" onclick="openEditCarrierModal(${carrier.id})">Editar</button>
+                                <button class="btn" onclick="handleDeleteCarrier(${carrier.id})">Deletar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal functions
+        function openAddCarrierModal() {
+            document.getElementById('carrierForm').reset();
+            document.getElementById('carrierForm').dataset.editId = '';
+            document.getElementById('carrierModalTitle').textContent = 'Nova Transportadora';
+            document.getElementById('carrierModal').classList.add('show');
+        }
+
+        function openEditCarrierModal(carrierId) {
+            const username = getCurrentUser();
+            const carriers = getUserCarriers(username);
+            const carrier = carriers.find(c => c.id === carrierId);
+
+            if (carrier) {
+                document.getElementById('carrierName').value = carrier.name;
+                document.getElementById('carrierCode').value = carrier.code || '';
+                document.getElementById('carrierPhone').value = carrier.phone || '';
+                document.getElementById('carrierWebsite').value = carrier.website || '';
+                document.getElementById('carrierForm').dataset.editId = carrierId;
+                document.getElementById('carrierModalTitle').textContent = 'Editar Transportadora';
+                document.getElementById('carrierModal').classList.add('show');
+            }
+        }
+
+        function closeAddCarrierModal() {
+            document.getElementById('carrierModal').classList.remove('show');
+            document.getElementById('carrierForm').reset();
+        }
+
+        function handleSaveCarrier(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('carrierName').value;
+            const code = document.getElementById('carrierCode').value;
+            const phone = document.getElementById('carrierPhone').value;
+            const website = document.getElementById('carrierWebsite').value;
+            const editId = document.getElementById('carrierForm').dataset.editId;
+
+            if (editId) {
+                if (editCarrier(parseInt(editId), name, code, phone, website)) {
+                    showAlert('successAlert', '✓ Transportadora atualizada com sucesso!', 'success');
+                    loadCarriers();
+                    updateCarrierSelector();
+                    closeAddCarrierModal();
+                }
+            } else {
+                addCarrier(name, code, phone, website);
+                showAlert('successAlert', '✓ Transportadora registrada com sucesso!', 'success');
+                loadCarriers();
+                updateCarrierSelector();
+                closeAddCarrierModal();
+            }
+        }
+
+        function handleDeleteCarrier(carrierId) {
+            if (confirm('Tem certeza que deseja deletar esta transportadora?')) {
+                if (deleteCarrier(carrierId)) {
+                    showAlert('successAlert', '✓ Transportadora deletada com sucesso!', 'success');
+                    loadCarriers();
+                    updateCarrierSelector();
+                }
+            }
+        }
+
+        // Update carrier selector in purchase form
+        function updateCarrierSelector() {
+            const username = getCurrentUser();
+            const carriers = getUserCarriers(username);
+            const selectedCarrierSelect = document.getElementById('selectedCarrier');
+
+            selectedCarrierSelect.innerHTML = '<option value="">Selecione uma transportadora...</option>' +
+                carriers.map(c => `<option value="${c.id}">${c.name}${c.code ? ' (' + c.code + ')' : ''}</option>`).join('');
+        }
+
+        // ===== STORE MANAGEMENT =====
+        const STORES_KEY = 'minhasCompras_stores';
+
+        // Get user stores
+        function getUserStores(username) {
+            const allStores = JSON.parse(localStorage.getItem(STORES_KEY) || '{}');
+            return allStores[username] || [];
+        }
+
+        // Save user stores
+        function saveUserStores(username, stores) {
+            const allStores = JSON.parse(localStorage.getItem(STORES_KEY) || '{}');
+            allStores[username] = stores;
+            localStorage.setItem(STORES_KEY, JSON.stringify(allStores));
+        }
+
+        // Add store
+        function addStore(name, website, phone, email, notes) {
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const store = {
+                id: Date.now(),
+                name: name,
+                website: website,
+                phone: phone,
+                email: email,
+                notes: notes,
+                createdAt: new Date().toISOString()
+            };
+            stores.push(store);
+            saveUserStores(username, stores);
+            return store;
+        }
+
+        // Delete store
+        function deleteStore(storeId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            
+            // Check if store is being used
+            const isInUse = purchases.some(p => p.storeName === storeId || p.storeName === getUserStoreById(storeId));
+            if (isInUse) {
+                showAlert('successAlert', '❌ Esta loja não pode ser deletada pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let stores = getUserStores(username);
+            stores = stores.filter(s => s.id !== storeId);
+            saveUserStores(username, stores);
+            return true;
+        }
+
+        // Get store by ID
+        function getUserStoreById(storeId) {
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const store = stores.find(s => s.id === parseInt(storeId));
+            return store ? store.name : null;
+        }
+
+        // Edit store (only if not in use)
+        function editStore(storeId, name, website, phone, email, notes) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            const oldStore = getUserStoreById(storeId);
+            
+            // Check if store is being used
+            const isInUse = purchases.some(p => p.storeName === oldStore);
+            if (isInUse) {
+                showAlert('successAlert', '❌ Esta loja não pode ser editada pois tem compras registradas.', 'error');
+                return false;
+            }
+
+            let stores = getUserStores(username);
+            const index = stores.findIndex(s => s.id === storeId);
+            if (index !== -1) {
+                stores[index] = {
+                    ...stores[index],
+                    name: name,
+                    website: website,
+                    phone: phone,
+                    email: email,
+                    notes: notes
+                };
+                saveUserStores(username, stores);
+                return true;
+            }
+            return false;
+        }
+
+        // Check if store is in use
+        function isStoreInUse(storeId) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            const storeName = getUserStoreById(storeId);
+            return storeName && purchases.some(p => p.storeName === storeName);
+        }
+
+        // Load and display stores
+        function loadStores() {
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const container = document.getElementById('storesContainer');
+            const emptyState = document.getElementById('emptyStoresState');
+
+            if (stores.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = stores.map(store => {
+                const inUse = isStoreInUse(store.id);
+                return `
+                    <div class="card-item ${inUse ? 'in-use' : ''}">
+                        <div class="card-item-content">
+                            <div class="card-item-name">🏪 ${store.name}</div>
+                            <div class="card-item-type">${store.phone ? store.phone : ''}${store.email ? ' • ' + store.email : ''}</div>
+                            ${store.website ? `<div class="card-item-type" style="font-size: 0.8rem; opacity: 0.8;">🌐 ${store.website}</div>` : ''}
+                            ${store.notes ? `<div class="card-item-type" style="font-size: 0.8rem; opacity: 0.8;">📝 ${store.notes}</div>` : ''}
+                            <div class="card-item-actions" ${inUse ? 'style="display: none;"' : ''}>
+                                <button class="btn" onclick="openEditStoreModal(${store.id})">Editar</button>
+                                <button class="btn" onclick="handleDeleteStore(${store.id})">Deletar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal functions
+        function openAddStoreModal() {
+            document.getElementById('storeForm').reset();
+            document.getElementById('storeForm').dataset.editId = '';
+            document.getElementById('storeModalTitle').textContent = 'Nova Loja';
+            document.getElementById('storeModal').classList.add('show');
+        }
+
+        function openEditStoreModal(storeId) {
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const store = stores.find(s => s.id === storeId);
+
+            if (store) {
+                document.getElementById('storeModalName').value = store.name;
+                document.getElementById('storeModalWebsite').value = store.website || '';
+                document.getElementById('storeModalPhone').value = store.phone || '';
+                document.getElementById('storeModalEmail').value = store.email || '';
+                document.getElementById('storeModalNotes').value = store.notes || '';
+                document.getElementById('storeForm').dataset.editId = storeId;
+                document.getElementById('storeModalTitle').textContent = 'Editar Loja';
+                document.getElementById('storeModal').classList.add('show');
+            }
+        }
+
+        function closeAddStoreModal() {
+            document.getElementById('storeModal').classList.remove('show');
+            document.getElementById('storeForm').reset();
+        }
+
+        function handleSaveStore(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('storeModalName').value;
+            const website = document.getElementById('storeModalWebsite').value;
+            const phone = document.getElementById('storeModalPhone').value;
+            const email = document.getElementById('storeModalEmail').value;
+            const notes = document.getElementById('storeModalNotes').value;
+            const editId = document.getElementById('storeForm').dataset.editId;
+
+            if (editId) {
+                if (editStore(parseInt(editId), name, website, phone, email, notes)) {
+                    showAlert('successAlert', '✓ Loja atualizada com sucesso!', 'success');
+                    loadStores();
+                    updateStoreSelector();
+                    closeAddStoreModal();
+                }
+            } else {
+                const newStore = addStore(name, website, phone, email, notes);
+                showAlert('successAlert', '✓ Loja registrada com sucesso!', 'success');
+                loadStores();
+                updateStoreSelector();
+                
+                // If called from purchase form, select the new store
+                const purchaseForm = document.getElementById('purchaseForm');
+                if (purchaseForm && purchaseForm.style.display !== 'none') {
+                    setTimeout(() => {
+                        document.getElementById('storeName').value = newStore.id;
+                        updateStoreInfo();
+                    }, 100);
+                }
+                
+                closeAddStoreModal();
+            }
+        }
+
+        function handleDeleteStore(storeId) {
+            if (confirm('Tem certeza que deseja deletar esta loja?')) {
+                if (deleteStore(storeId)) {
+                    showAlert('successAlert', '✓ Loja deletada com sucesso!', 'success');
+                    loadStores();
+                    updateStoreSelector();
+                }
+            }
+        }
+
+        // Update store selector in purchase form
+        function updateStoreSelector() {
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const selectedStoreSelect = document.getElementById('storeName');
+
+            selectedStoreSelect.innerHTML = '<option value="">Selecione uma loja...</option>' +
+                stores.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        // Update store info display
+        function updateStoreInfo() {
+            const storeId = document.getElementById('storeName').value;
+            const storeInfo = document.getElementById('storeInfo');
+
+            if (!storeId) {
+                storeInfo.style.display = 'none';
+                return;
+            }
+
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const store = stores.find(s => s.id === parseInt(storeId));
+
+            if (store) {
+                let info = [];
+                if (store.website) info.push(`🌐 ${store.website}`);
+                if (store.phone) info.push(`📱 ${store.phone}`);
+                if (store.email) info.push(`📧 ${store.email}`);
+                
+                if (info.length > 0) {
+                    storeInfo.innerHTML = info.join(' • ');
+                    storeInfo.style.display = 'block';
+                } else {
+                    storeInfo.style.display = 'none';
+                }
+            }
+        }
+
+        // ===== USER PROFILE FUNCTIONS =====
+        function openUserProfileModal() {
+            const username = getCurrentUser();
+            const profile = getUserProfile(username);
+
+            document.getElementById('userProfileUserName').value = profile.fullName;
+            document.getElementById('userProfileEmail').value = profile.email || '';
+            document.getElementById('userProfilePhone').value = profile.phone || '';
+            document.getElementById('userProfileBio').value = profile.bio || '';
+            document.getElementById('userProfileBirthDate').value = profile.birthDate || '';
+            document.getElementById('userProfileAddress').value = profile.address || '';
+            
+            if (profile.avatar) {
+                document.getElementById('userProfileModalAvatar').src = profile.avatar;
+            }
+
+            document.getElementById('userProfileModal').classList.add('show');
+        }
+
+        function closeUserProfileModal() {
+            document.getElementById('userProfileModal').classList.remove('show');
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('userProfileModalAvatar').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleSaveUserProfile(event) {
+            event.preventDefault();
+
+            const username = getCurrentUser();
+            const profile = {
+                fullName: document.getElementById('userProfileUserName').value,
+                email: document.getElementById('userProfileEmail').value,
+                phone: document.getElementById('userProfilePhone').value,
+                bio: document.getElementById('userProfileBio').value,
+                birthDate: document.getElementById('userProfileBirthDate').value,
+                address: document.getElementById('userProfileAddress').value,
+                avatar: document.getElementById('userProfileModalAvatar').src
+            };
+
+            saveUserProfile(username, profile);
+            updateUserProfileDisplay();
+            showAlert('successAlert', '✓ Perfil atualizado com sucesso!', 'success');
+            closeUserProfileModal();
+        }
+
+        function updateUserProfileDisplay() {
+            const username = getCurrentUser();
+            const profile = getUserProfile(username);
+
+            // Update header
+            document.getElementById('userProfileName').textContent = profile.fullName;
+            document.getElementById('userProfileAvatar').src = profile.avatar || `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Cpath d='M50 30c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15zm0 30c12 0 25 6 25 12v8H25v-8c0-6 13-12 25-12z' fill='white'/%3E%3C/svg%3E`;
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Dias da semana e meses em português
+            const daysOfWeek = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            
+            const dayName = daysOfWeek[now.getDay()];
+            const dayOfMonth = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const dateStr = `${dayName}, ${dayOfMonth} de ${monthName} de ${year}`;
+            const timeStr = `${hours}:${minutes}:${seconds}`;
+            
+            document.getElementById('userProfileDate').textContent = dateStr;
+            document.getElementById('userProfileTime').textContent = timeStr;
+        }
+
+        // ===== DARK MODE FUNCTIONS =====
+        function toggleDarkMode() {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
+            
+            // Update button emoji
+            const button = event.target;
+            button.textContent = isDarkMode ? '☀️' : '🌙';
+        }
+
+        function initializeDarkMode() {
+            const darkModePreference = localStorage.getItem('darkMode');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (darkModePreference === 'enabled' || (!darkModePreference && prefersDark)) {
+                document.body.classList.add('dark-mode');
+                document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+                    btn.textContent = '☀️';
+                });
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+                    btn.textContent = '🌙';
+                });
+            }
+        }
+
+        // ===== USER REGISTRATION FUNCTIONS =====
+        function openRegisterModal() {
+            document.getElementById('registerForm').reset();
+            document.getElementById('registerModalAvatar').src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Cpath d='M50 30c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15zm0 30c12 0 25 6 25 12v8H25v-8c0-6 13-12 25-12z' fill='white'/%3E%3C/svg%3E`;
+            document.getElementById('registerModal').classList.add('show');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('show');
+            document.getElementById('registerForm').reset();
+        }
+
+        function handleRegisterAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('registerModalAvatar').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleRegisterUser(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('registerFullName').value;
+            const username = document.getElementById('registerUsername').value.trim().toLowerCase();
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            const phone = document.getElementById('registerPhone').value;
+            const birthDate = document.getElementById('registerBirthDate').value;
+            const avatar = document.getElementById('registerModalAvatar').src;
+
+            // Validate passwords match
+            if (password !== passwordConfirm) {
+                showAlert('loginAlert', '❌ As senhas não correspondem!', 'error');
+                return;
+            }
+
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+            if (users[username]) {
+                showAlert('loginAlert', '❌ Este nome de usuário já existe!', 'error');
+                return;
+            }
+
+            // Create new user
+            users[username] = password;
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+            // Create user profile
+            const profile = {
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                bio: '',
+                birthDate: birthDate,
+                address: '',
+                avatar: avatar,
+                createdAt: new Date().toISOString()
+            };
+
+            const allProfiles = JSON.parse(localStorage.getItem(USER_PROFILES_KEY) || '{}');
+            allProfiles[username] = profile;
+            localStorage.setItem(USER_PROFILES_KEY, JSON.stringify(allProfiles));
+
+            showAlert('loginAlert', `✓ Conta criada com sucesso! Faça login com o usuário "${username}"`, 'success');
+            closeRegisterModal();
+            
+            // Clear login form
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        // ===== DELETE ALL DATA FUNCTIONS =====
+        const ADMIN_PASSWORD = 'killer';
+
+        function openDeleteDataModal() {
+            document.getElementById('deleteDataForm').reset();
+            document.getElementById('deleteDataModal').classList.add('show');
+        }
+
+        function closeDeleteDataModal() {
+            document.getElementById('deleteDataModal').classList.remove('show');
+            document.getElementById('deleteDataForm').reset();
+        }
+
+        function handleDeleteAllData(event) {
+            event.preventDefault();
+
+            const adminPassword = document.getElementById('adminPassword').value;
+            const confirmDelete = document.getElementById('confirmDelete').checked;
+            const username = getCurrentUser();
+
+            // Verify admin password
+            if (adminPassword !== ADMIN_PASSWORD) {
+                showAlert('successAlert', '❌ Senha de administrador incorreta!', 'error');
+                return;
+            }
+
+            if (!confirmDelete) {
+                showAlert('successAlert', '❌ Você deve confirmar a exclusão dos dados!', 'error');
+                return;
+            }
+
+            // Delete all user data - only their own data
+            const allPurchases = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            delete allPurchases[username];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(allPurchases));
+
+            const allCards = JSON.parse(localStorage.getItem(CARDS_KEY) || '{}');
+            delete allCards[username];
+            localStorage.setItem(CARDS_KEY, JSON.stringify(allCards));
+
+            const allCarriers = JSON.parse(localStorage.getItem(CARRIERS_KEY) || '{}');
+            delete allCarriers[username];
+            localStorage.setItem(CARRIERS_KEY, JSON.stringify(allCarriers));
+
+            const allStores = JSON.parse(localStorage.getItem(STORES_KEY) || '{}');
+            delete allStores[username];
+            localStorage.setItem(STORES_KEY, JSON.stringify(allStores));
+
+            // Keep profile data but reset it
+            const allProfiles = JSON.parse(localStorage.getItem(USER_PROFILES_KEY) || '{}');
+            if (allProfiles[username]) {
+                const profile = allProfiles[username];
+                allProfiles[username] = {
+                    fullName: profile.fullName,
+                    email: '',
+                    phone: '',
+                    bio: '',
+                    birthDate: '',
+                    address: '',
+                    avatar: profile.avatar,
+                    createdAt: profile.createdAt,
+                    resetAt: new Date().toISOString()
+                };
+            }
+            localStorage.setItem(USER_PROFILES_KEY, JSON.stringify(allProfiles));
+
+            showAlert('successAlert', '✓ Todos os seus dados foram apagados com sucesso! A página será recarregada em 2 segundos...', 'success');
+            closeDeleteDataModal();
+
+            // Reload page after 2 seconds
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
+        }
+
+        // ===== REPORTS MANAGEMENT =====
+        function loadReportFilters() {
+            const username = getCurrentUser();
+            const carriers = getUserCarriers(username);
+            const cards = getUserCards(username);
+
+            // Populate carriers dropdown
+            const carrierSelect = document.getElementById('reportCarrier');
+            carrierSelect.innerHTML = '<option value="">Todas</option>' +
+                carriers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            // Populate cards dropdown
+            const cardSelect = document.getElementById('reportCard');
+            cardSelect.innerHTML = '<option value="">Todos</option>' +
+                cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            // Set default dates (last 30 days)
+            const today = new Date();
+            const thirtyDaysAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+            document.getElementById('reportDateTo').valueAsDate = today;
+            document.getElementById('reportDateFrom').valueAsDate = thirtyDaysAgo;
+        }
+
+        function getFilteredPurchases() {
+            const username = getCurrentUser();
+            let purchases = getUserData(username);
+
+            const dateFrom = document.getElementById('reportDateFrom').value;
+            const dateTo = document.getElementById('reportDateTo').value;
+            const status = document.getElementById('reportStatus').value;
+            const store = document.getElementById('reportStore').value.toLowerCase();
+            const payment = document.getElementById('reportPayment').value;
+            const minValue = parseFloat(document.getElementById('reportMinValue').value) || 0;
+            const maxValue = parseFloat(document.getElementById('reportMaxValue').value) || Infinity;
+            const carrierId = document.getElementById('reportCarrier').value;
+            const cardId = document.getElementById('reportCard').value;
+
+            return purchases.filter(p => {
+                if (dateFrom && p.purchaseDate < dateFrom) return false;
+                if (dateTo && p.purchaseDate > dateTo) return false;
+                if (status && p.status !== status) return false;
+                if (store && !p.storeName.toLowerCase().includes(store)) return false;
+                if (payment && p.paymentMethod !== payment) return false;
+                if (p.price < minValue || p.price > maxValue) return false;
+                if (carrierId && p.selectedCarrier !== parseInt(carrierId)) return false;
+                if (cardId && p.selectedCard !== parseInt(cardId)) return false;
+                return true;
+            });
+        }
+
+        function generatePDF(type) {
+            const username = getCurrentUser();
+            const purchases = getFilteredPurchases();
+            const cards = getUserCards(username);
+            const carriers = getUserCarriers(username);
+
+            if (purchases.length === 0) {
+                showAlert('successAlert', 'Nenhuma compra encontrada com os filtros aplicados.', 'error');
+                return;
+            }
+
+            let htmlContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+                        h1 { color: #6366f1; border-bottom: 3px solid #6366f1; padding-bottom: 10px; }
+                        h2 { color: #10b981; margin-top: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+                        th { background-color: #6366f1; color: white; padding: 10px; text-align: left; }
+                        td { padding: 8px; border-bottom: 1px solid #ddd; }
+                        tr:nth-child(even) { background-color: #f9fafb; }
+                        .summary-box { background-color: #f0f9ff; border-left: 4px solid #6366f1; padding: 15px; margin: 10px 0; }
+                        .summary-item { display: inline-block; margin-right: 20px; }
+                        .summary-label { font-weight: bold; color: #6366f1; }
+                        .summary-value { font-size: 1.2em; color: #111827; }
+                        .page-break { page-break-after: always; }
+                    </style>
+                </head>
+                <body>
+                    <h1>🛍️ Minhas Compras - Relatório</h1>
+                    <p>Gerado em: ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}</p>
+            `;
+
+            // Calculate summary statistics
+            const totalCompras = purchases.length;
+            const totalValor = purchases.reduce((sum, p) => sum + p.price, 0);
+            const valorMedio = totalValor / totalCompras;
+            const entregues = purchases.filter(p => p.status === 'entregue').length;
+            const pendentes = purchases.filter(p => p.status === 'pendente').length;
+            const canceladas = purchases.filter(p => p.status === 'cancelada').length;
+
+            // Different report types
+            if (type === 'resumo' || type === 'completo' || type === 'detalhado' || type === 'financeiro' || type === 'entrega' || type === 'lojas') {
+                
+                // Summary box
+                if (type !== 'lojas') {
+                    htmlContent += `
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="summary-label">Total de Compras:</span>
+                                <span class="summary-value">${totalCompras}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Valor Total:</span>
+                                <span class="summary-value">R$ ${totalValor.toFixed(2)}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Valor Médio:</span>
+                                <span class="summary-value">R$ ${valorMedio.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (type === 'resumo') {
+                    htmlContent += `
+                        <h2>Status das Compras</h2>
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="summary-label">✓ Entregues:</span>
+                                <span class="summary-value">${entregues}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">⏳ Pendentes:</span>
+                                <span class="summary-value">${pendentes}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">✗ Canceladas:</span>
+                                <span class="summary-value">${canceladas}</span>
+                            </div>
+                        </div>
+
+                        <h2>Top 5 Lojas</h2>
+                        <table>
+                            <tr><th>Loja</th><th>Quantidade</th><th>Total</th></tr>
+                    `;
+
+                    const storeStats = {};
+                    purchases.forEach(p => {
+                        if (!storeStats[p.storeName]) {
+                            storeStats[p.storeName] = { count: 0, total: 0 };
+                        }
+                        storeStats[p.storeName].count++;
+                        storeStats[p.storeName].total += p.price;
+                    });
+
+                    Object.entries(storeStats)
+                        .sort((a, b) => b[1].total - a[1].total)
+                        .slice(0, 5)
+                        .forEach(([store, data]) => {
+                            htmlContent += `<tr><td>${store}</td><td>${data.count}</td><td>R$ ${data.total.toFixed(2)}</td></tr>`;
+                        });
+
+                    htmlContent += `</table>`;
+                }
+
+                if (type === 'detalhado') {
+                    htmlContent += `
+                        <h2>Detalhes de Todas as Compras</h2>
+                        <table>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Loja</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Rastreio</th>
+                            </tr>
+                    `;
+
+                    purchases.forEach(p => {
+                        const statusLabel = p.status === 'entregue' ? '✓ Entregue' : p.status === 'pendente' ? '⏳ Pendente' : '✗ Cancelada';
+                        htmlContent += `
+                            <tr>
+                                <td>${p.productName}</td>
+                                <td>${p.storeName}</td>
+                                <td>${formatDate(p.purchaseDate)}</td>
+                                <td>R$ ${p.price.toFixed(2)}</td>
+                                <td>${statusLabel}</td>
+                                <td>${p.trackingNumber || '-'}</td>
+                            </tr>
+                        `;
+                    });
+
+                    htmlContent += `</table>`;
+                }
+
+                if (type === 'financeiro') {
+                    htmlContent += `
+                        <h2>Análise Financeira</h2>
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="summary-label">Valor Mínimo:</span>
+                                <span class="summary-value">R$ ${Math.min(...purchases.map(p => p.price)).toFixed(2)}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Valor Máximo:</span>
+                                <span class="summary-value">R$ ${Math.max(...purchases.map(p => p.price)).toFixed(2)}</span>
+                            </div>
+                        </div>
+
+                        <h2>Análise por Forma de Pagamento</h2>
+                        <table>
+                            <tr><th>Forma de Pagamento</th><th>Quantidade</th><th>Total</th></tr>
+                    `;
+
+                    const paymentStats = {};
+                    purchases.forEach(p => {
+                        const label = getPaymentLabel(p.paymentMethod);
+                        if (!paymentStats[label]) {
+                            paymentStats[label] = { count: 0, total: 0 };
+                        }
+                        paymentStats[label].count++;
+                        paymentStats[label].total += p.price;
+                    });
+
+                    Object.entries(paymentStats).forEach(([payment, data]) => {
+                        htmlContent += `<tr><td>${payment}</td><td>${data.count}</td><td>R$ ${data.total.toFixed(2)}</td></tr>`;
+                    });
+
+                    htmlContent += `</table>`;
+                }
+
+                if (type === 'entrega') {
+                    htmlContent += `
+                        <h2>Status de Entrega</h2>
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="summary-label">Entregues:</span>
+                                <span class="summary-value">${entregues} (${((entregues/totalCompras)*100).toFixed(1)}%)</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Pendentes:</span>
+                                <span class="summary-value">${pendentes} (${((pendentes/totalCompras)*100).toFixed(1)}%)</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Canceladas:</span>
+                                <span class="summary-value">${canceladas} (${((canceladas/totalCompras)*100).toFixed(1)}%)</span>
+                            </div>
+                        </div>
+
+                        <h2>Compras Pendentes de Entrega</h2>
+                        <table>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Loja</th>
+                                <th>Data Prevista</th>
+                                <th>Transportadora</th>
+                                <th>Rastreio</th>
+                            </tr>
+                    `;
+
+                    purchases.filter(p => p.status === 'pendente').forEach(p => {
+                        const carrierName = p.selectedCarrier ? carriers.find(c => c.id === p.selectedCarrier)?.name || '-' : '-';
+                        htmlContent += `
+                            <tr>
+                                <td>${p.productName}</td>
+                                <td>${p.storeName}</td>
+                                <td>${p.deliveryDate ? formatDate(p.deliveryDate) : 'Não informada'}</td>
+                                <td>${carrierName}</td>
+                                <td>${p.trackingNumber || '-'}</td>
+                            </tr>
+                        `;
+                    });
+
+                    htmlContent += `</table>`;
+                }
+
+                if (type === 'lojas') {
+                    htmlContent += `<h2>Análise por Loja</h2>`;
+
+                    const storeStats = {};
+                    purchases.forEach(p => {
+                        if (!storeStats[p.storeName]) {
+                            storeStats[p.storeName] = { count: 0, total: 0, purchases: [] };
+                        }
+                        storeStats[p.storeName].count++;
+                        storeStats[p.storeName].total += p.price;
+                        storeStats[p.storeName].purchases.push(p);
+                    });
+
+                    Object.entries(storeStats).forEach(([store, data], index) => {
+                        if (index > 0) {
+                            htmlContent += `<div class="page-break"></div>`;
+                        }
+
+                        htmlContent += `
+                            <h2>🏪 ${store}</h2>
+                            <div class="summary-box">
+                                <div class="summary-item">
+                                    <span class="summary-label">Total de Compras:</span>
+                                    <span class="summary-value">${data.count}</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Valor Total:</span>
+                                    <span class="summary-value">R$ ${data.total.toFixed(2)}</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Ticket Médio:</span>
+                                    <span class="summary-value">R$ ${(data.total / data.count).toFixed(2)}</span>
+                                </div>
+                            </div>
+
+                            <table>
+                                <tr><th>Produto</th><th>Data</th><th>Valor</th><th>Status</th></tr>
+                        `;
+
+                        data.purchases.forEach(p => {
+                            const statusLabel = p.status === 'entregue' ? '✓' : p.status === 'pendente' ? '⏳' : '✗';
+                            htmlContent += `<tr><td>${p.productName}</td><td>${formatDate(p.purchaseDate)}</td><td>R$ ${p.price.toFixed(2)}</td><td>${statusLabel}</td></tr>`;
+                        });
+
+                        htmlContent += `</table>`;
+                    });
+                }
+
+                if (type === 'completo') {
+                    htmlContent += `
+                        <h2>Resumo Executivo</h2>
+                        <div class="summary-box">
+                            <div class="summary-item">
+                                <span class="summary-label">Entregues:</span>
+                                <span class="summary-value">${entregues}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Pendentes:</span>
+                                <span class="summary-value">${pendentes}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Canceladas:</span>
+                                <span class="summary-value">${canceladas}</span>
+                            </div>
+                        </div>
+
+                        <h2>Listagem Completa</h2>
+                        <table>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Loja</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Pedido</th>
+                            </tr>
+                    `;
+
+                    purchases.forEach(p => {
+                        const statusLabel = p.status === 'entregue' ? '✓ Entregue' : p.status === 'pendente' ? '⏳ Pendente' : '✗ Cancelada';
+                        htmlContent += `
+                            <tr>
+                                <td>${p.productName}</td>
+                                <td>${p.storeName}</td>
+                                <td>${formatDate(p.purchaseDate)}</td>
+                                <td>R$ ${p.price.toFixed(2)}</td>
+                                <td>${statusLabel}</td>
+                                <td>${p.orderNumber}</td>
+                            </tr>
+                        `;
+                    });
+
+                    htmlContent += `</table>`;
+                }
+            }
+
+            htmlContent += `
+                </body>
+                </html>
+            `;
+
+            // Generate PDF
+            const element = document.createElement('div');
+            element.innerHTML = htmlContent;
+
+            const opt = {
+                margin: 10,
+                filename: `relatorio_${type}_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+            showAlert('successAlert', `✓ PDF "${type}" gerado com sucesso!`, 'success');
+        }
+
+        // ===== LOGIN =====
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUser').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+
+            if (users[username] && users[username] === password) {
+                // Use sessionStorage - lost when closing tab/browser
+                sessionStorage.setItem(CURRENT_USER_KEY, username);
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('appContainer').classList.add('active');
+                document.getElementById('bottomNav').classList.remove('hidden');
+                
+                // Update user profile display
+                updateUserProfileDisplay();
+                updateDateTime();
+                
+                // Update datetime every second
+                setInterval(updateDateTime, 1000);
+                
+                loadPurchases();
+                resetLoginForm();
+            } else {
+                showAlert('loginAlert', 'Usuário ou senha incorretos!', 'error');
+            }
+        }
+
+        function handleLogout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Remove from sessionStorage
+                sessionStorage.removeItem(CURRENT_USER_KEY);
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('appContainer').classList.remove('active');
+                document.getElementById('bottomNav').classList.add('hidden');
+                resetLoginForm();
+            }
+        }
+
+        function resetLoginForm() {
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginAlert').classList.remove('show');
+        }
+
+        // ===== ALERTS =====
+        function showAlert(elementId, message, type) {
+            const alert = document.getElementById(elementId);
+            alert.textContent = message;
+            alert.classList.add('show');
+            alert.className = `alert show alert-${type}`;
+
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 4000);
+        }
+
+        // ===== PURCHASE MANAGEMENT =====
+        function handleAddPurchase(event) {
+            event.preventDefault();
+
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const selectedCard = paymentMethod === 'cartao-credito' || paymentMethod === 'cartao-debito' 
+                ? document.getElementById('selectedCard').value 
+                : '';
+
+            // Get store name from selected store ID
+            const storeId = document.getElementById('storeName').value;
+            let storeName = storeId;
+            const username = getCurrentUser();
+            const stores = getUserStores(username);
+            const store = stores.find(s => s.id === parseInt(storeId));
+            if (store) {
+                storeName = store.name;
+            }
+
+            const purchase = {
+                id: Date.now(),
+                productName: document.getElementById('productName').value,
+                storeName: storeName,
+                sellerName: document.getElementById('sellerName').value,
+                purchaseDate: document.getElementById('purchaseDate').value,
+                deliveryDate: document.getElementById('deliveryDate').value,
+                paymentMethod: paymentMethod,
+                selectedCard: selectedCard ? parseInt(selectedCard) : '',
+                orderNumber: document.getElementById('orderNumber').value,
+                trackingNumber: document.getElementById('trackingNumber').value,
+                selectedCarrier: document.getElementById('selectedCarrier').value ? parseInt(document.getElementById('selectedCarrier').value) : '',
+                price: parseFloat(document.getElementById('price').value),
+                status: document.getElementById('status').value,
+                observations: document.getElementById('observations').value
+            };
+
+            const purchases = getUserData(username);
+            const editId = document.getElementById('purchaseForm').dataset.editId;
+
+            if (editId) {
+                // Update existing purchase
+                const index = purchases.findIndex(p => p.id === parseInt(editId));
+                if (index !== -1) {
+                    purchases[index] = { ...purchases[index], ...purchase, id: purchases[index].id };
+                }
+                document.getElementById('purchaseForm').dataset.editId = '';
+                showAlert('successAlert', '✓ Compra atualizada com sucesso!', 'success');
+            } else {
+                // Add new purchase
+                purchases.push(purchase);
+                showAlert('successAlert', '✓ Compra registrada com sucesso!', 'success');
+            }
+
+            saveUserData(username, purchases);
+            document.getElementById('purchaseForm').reset();
+            document.getElementById('purchaseForm').dataset.editId = '';
+            document.getElementById('cardSelectGroup').style.display = 'none';
+            updateStoreInfo();
+            switchTab('purchases');
+            loadPurchases();
+        }
+
+        function loadPurchases() {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            const cards = getUserCards(username);
+            const carriers = getUserCarriers(username);
+            const container = document.getElementById('purchasesContainer');
+            const emptyState = document.getElementById('emptyState');
+
+            if (purchases.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = purchases.map(purchase => {
+                // Get card name if selected
+                let cardDisplay = '';
+                if (purchase.selectedCard) {
+                    const card = cards.find(c => c.id === purchase.selectedCard);
+                    if (card) {
+                        cardDisplay = card.name + (card.brand ? ' (' + card.brand + ')' : '');
+                    }
+                }
+
+                // Get carrier name if selected
+                let carrierDisplay = '';
+                if (purchase.selectedCarrier) {
+                    const carrier = carriers.find(c => c.id === purchase.selectedCarrier);
+                    if (carrier) {
+                        carrierDisplay = carrier.name + (carrier.code ? ' (' + carrier.code + ')' : '');
+                    }
+                }
+
+                return `
+                <div class="purchase-card">
+                    <div class="purchase-card-header">
+                        <div>
+                            <div class="purchase-card-title">${purchase.productName}</div>
+                            <div class="purchase-card-shop">${purchase.storeName}</div>
+                        </div>
+                        <span class="badge badge-${purchase.status}">${getStatusLabel(purchase.status)}</span>
+                    </div>
+                    <div class="purchase-card-body">
+                        <div class="card-row">
+                            <div class="card-field">
+                                <div class="card-label">Pedido</div>
+                                <div class="card-value">${purchase.orderNumber}</div>
+                            </div>
+                            <div class="card-field">
+                                <div class="card-label">Valor</div>
+                                <div class="card-value">R$ ${purchase.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <div class="card-field">
+                                <div class="card-label">Compra em</div>
+                                <div class="card-value">${formatDate(purchase.purchaseDate)}</div>
+                            </div>
+                            <div class="card-field">
+                                <div class="card-label">Entrega Prevista</div>
+                                <div class="card-value">${purchase.deliveryDate ? formatDate(purchase.deliveryDate) : 'N/A'}</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <div class="card-field">
+                                <div class="card-label">Rastreio</div>
+                                <div class="card-value">${purchase.trackingNumber || 'N/A'}</div>
+                            </div>
+                            <div class="card-field">
+                                <div class="card-label">Transportadora</div>
+                                <div class="card-value">${carrierDisplay || 'N/A'}</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <div class="card-field">
+                                <div class="card-label">Pagamento</div>
+                                <div class="card-value">${getPaymentLabel(purchase.paymentMethod)}</div>
+                            </div>
+                            <div class="card-field">
+                                <div class="card-label">${cardDisplay ? 'Cartão Usado' : 'Observação'}</div>
+                                <div class="card-value">${cardDisplay || purchase.observations || 'N/A'}</div>
+                            </div>
+                        </div>
+                        ${purchase.sellerName ? `
+                        <div class="card-row">
+                            <div class="card-field">
+                                <div class="card-label">Vendedor</div>
+                                <div class="card-value">${purchase.sellerName}</div>
+                            </div>
+                        </div>
+                        ` : ''}
+                        ${purchase.observations && !cardDisplay ? `
+                        <div class="card-row full">
+                            <div class="card-field">
+                                <div class="card-label">Observações</div>
+                                <div class="card-value">${purchase.observations}</div>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="purchase-card-footer">
+                        <button class="btn btn-small btn-primary" onclick="editPurchase(${purchase.id})">Editar</button>
+                        <button class="btn btn-small btn-danger" onclick="deletePurchase(${purchase.id})">Deletar</button>
+                    </div>
+                </div>
+            `}).join('');
+
+            updateStats();
+        }
+
+        function deletePurchase(id) {
+            if (confirm('Tem certeza que deseja deletar esta compra?')) {
+                const username = getCurrentUser();
+                let purchases = getUserData(username);
+                purchases = purchases.filter(p => p.id !== id);
+                saveUserData(username, purchases);
+                loadPurchases();
+                showAlert('successAlert', '✓ Compra deletada com sucesso!', 'success');
+            }
+        }
+
+        function editPurchase(id) {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+            const purchase = purchases.find(p => p.id === id);
+
+            if (purchase) {
+                document.getElementById('productName').value = purchase.productName;
+                document.getElementById('sellerName').value = purchase.sellerName;
+                document.getElementById('purchaseDate').value = purchase.purchaseDate;
+                document.getElementById('deliveryDate').value = purchase.deliveryDate;
+                document.getElementById('paymentMethod').value = purchase.paymentMethod;
+                document.getElementById('orderNumber').value = purchase.orderNumber;
+                document.getElementById('trackingNumber').value = purchase.trackingNumber;
+                document.getElementById('price').value = purchase.price;
+                document.getElementById('status').value = purchase.status;
+                document.getElementById('observations').value = purchase.observations;
+
+                // Update store selector
+                updateStoreSelector();
+                const stores = getUserStores(username);
+                const store = stores.find(s => s.name === purchase.storeName);
+                if (store) {
+                    document.getElementById('storeName').value = store.id;
+                    updateStoreInfo();
+                }
+
+                // Update card selector if payment method is card
+                updateCardSelector();
+                if (purchase.selectedCard) {
+                    document.getElementById('selectedCard').value = purchase.selectedCard;
+                }
+
+                // Update carrier selector
+                updateCarrierSelector();
+                if (purchase.selectedCarrier) {
+                    document.getElementById('selectedCarrier').value = purchase.selectedCarrier;
+                }
+
+                // Store the ID for update
+                document.getElementById('purchaseForm').dataset.editId = id;
+                switchTab('add');
+                
+                // Scroll to form
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Override form submission to handle edit
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('purchaseForm');
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const editId = this.dataset.editId;
+                const username = getCurrentUser();
+                let purchases = getUserData(username);
+
+                if (editId) {
+                    const index = purchases.findIndex(p => p.id === parseInt(editId));
+                    if (index !== -1) {
+                        const paymentMethod = document.getElementById('paymentMethod').value;
+                        const selectedCard = paymentMethod === 'cartao-credito' || paymentMethod === 'cartao-debito' 
+                            ? document.getElementById('selectedCard').value 
+                            : '';
+
+                        purchases[index] = {
+                            id: parseInt(editId),
+                            productName: document.getElementById('productName').value,
+                            storeName: document.getElementById('storeName').value,
+                            sellerName: document.getElementById('sellerName').value,
+                            purchaseDate: document.getElementById('purchaseDate').value,
+                            deliveryDate: document.getElementById('deliveryDate').value,
+                            paymentMethod: paymentMethod,
+                            selectedCard: selectedCard ? parseInt(selectedCard) : '',
+                            orderNumber: document.getElementById('orderNumber').value,
+                            trackingNumber: document.getElementById('trackingNumber').value,
+                            selectedCarrier: document.getElementById('selectedCarrier').value ? parseInt(document.getElementById('selectedCarrier').value) : '',
+                            price: parseFloat(document.getElementById('price').value),
+                            status: document.getElementById('status').value,
+                            observations: document.getElementById('observations').value
+                        };
+                        saveUserData(username, purchases);
+                        form.reset();
+                        document.getElementById('cardSelectGroup').style.display = 'none';
+                        delete form.dataset.editId;
+                        showAlert('successAlert', '✓ Compra atualizada com sucesso!', 'success');
+                        switchTab('purchases');
+                        loadPurchases();
+                    }
+                } else {
+                    handleAddPurchase(event);
+                }
+            });
+        });
+
+        // ===== STATISTICS =====
+        function updateStats() {
+            const username = getCurrentUser();
+            const purchases = getUserData(username);
+
+            const totalPurchases = purchases.length;
+            const totalValue = purchases.reduce((sum, p) => sum + p.price, 0);
+            const averageValue = totalPurchases > 0 ? totalValue / totalPurchases : 0;
+            const deliveredCount = purchases.filter(p => p.status === 'entregue').length;
+            const pendingCount = purchases.filter(p => p.status === 'pendente').length;
+            const cancelledCount = purchases.filter(p => p.status === 'cancelada').length;
+
+            document.getElementById('totalPurchases').textContent = totalPurchases;
+            document.getElementById('totalValue').textContent = `R$ ${totalValue.toFixed(2)}`;
+            document.getElementById('averageValue').textContent = `R$ ${averageValue.toFixed(2)}`;
+            document.getElementById('deliveredCount').textContent = deliveredCount;
+            document.getElementById('pendingCount').textContent = pendingCount;
+            document.getElementById('cancelledCount').textContent = cancelledCount;
+
+            // Top stores
+            const storeStats = {};
+            purchases.forEach(p => {
+                if (!storeStats[p.storeName]) {
+                    storeStats[p.storeName] = { count: 0, total: 0 };
+                }
+                storeStats[p.storeName].count++;
+                storeStats[p.storeName].total += p.price;
+            });
+
+            const topStoresArray = Object.entries(storeStats)
+                .sort((a, b) => b[1].total - a[1].total)
+                .slice(0, 5);
+
+            const topStoresDiv = document.getElementById('topStores');
+            if (topStoresArray.length === 0) {
+                topStoresDiv.innerHTML = '<p style="color: var(--text-light); text-align: center;">Sem dados ainda</p>';
+            } else {
+                topStoresDiv.innerHTML = topStoresArray.map(([store, data]) => `
+                    <div style="background: var(--light-bg); padding: 1rem; border-radius: 6px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <strong>${store}</strong>
+                            <span class="badge badge-pending">${data.count} compra${data.count > 1 ? 's' : ''}</span>
+                        </div>
+                        <div style="color: var(--text-light);">Total: R$ ${data.total.toFixed(2)}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== UTILITIES =====
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'pendente': 'Pendente',
+                'entregue': 'Entregue',
+                'cancelada': 'Cancelada'
+            };
+            return labels[status] || status;
+        }
+
+        function getPaymentLabel(method) {
+            const labels = {
+                'cartao-credito': 'Cartão Crédito',
+                'cartao-debito': 'Cartão Débito',
+                'pix': 'PIX',
+                'boleto': 'Boleto',
+                'dinheiro': 'Dinheiro',
+                'transferencia': 'Transferência',
+                'outro': 'Outro'
+            };
+            return labels[method] || method;
+        }
+
+        // ===== NAVIGATION =====
+        function switchTab(tab) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            // Show selected section
+            const sectionMap = {
+                'purchases': 'purchasesSection',
+                'add': 'addSection',
+                'cards': 'cardsSection',
+                'carriers': 'carriersSection',
+                'stores': 'storesSection',
+                'reports': 'reportsSection',
+                'stats': 'statsSection',
+                'settings': 'settingsSection',
+                'manual': 'manualSection'
+            };
+
+            document.getElementById(sectionMap[tab]).classList.add('active');
+
+            // Update tab buttons
+            event?.target?.closest('.tab-btn')?.classList.add('active');
+
+            // Update nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            const navMap = { 'purchases': 0, 'add': 1, 'cards': 2, 'carriers': 3 };
+            if (navMap[tab] !== undefined) {
+                navItems[navMap[tab]].classList.add('active');
+            }
+
+            // Load cards when switching to cards tab
+            if (tab === 'cards') {
+                loadCards();
+            }
+
+            // Load carriers when switching to carriers tab
+            if (tab === 'carriers') {
+                loadCarriers();
+            }
+
+            // Load stores when switching to stores tab
+            if (tab === 'stores') {
+                loadStores();
+            }
+
+            // Load report filters when switching to reports tab
+            if (tab === 'reports') {
+                loadReportFilters();
+            }
+        }
+
+        // ===== INITIALIZATION =====
+        window.addEventListener('load', function() {
+            initializeUsers();
+            initializeDarkMode();
+            
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('appContainer').classList.add('active');
+                document.getElementById('bottomNav').classList.remove('hidden');
+                
+                // Update user profile display
+                updateUserProfileDisplay();
+                updateDateTime();
+                
+                // Update datetime every second
+                setInterval(updateDateTime, 1000);
+                
+                loadPurchases();
+                loadCards();
+                loadCarriers();
+                loadStores();
+                updateStoreSelector();
+                updateCarrierSelector();
+                loadReportFilters();
+            } else {
+                document.getElementById('loginContainer').style.display = 'flex';
+            }
+
+            // Set today's date as default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('purchaseDate').valueAsDate = new Date(today);
+        });
+    </script>
+</body>
+</html>
